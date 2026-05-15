@@ -2,7 +2,4 @@ node_modules/
 dist/
 .firebase/
 *.log
-/LaConquistaDeChile_V4.html
-/RoberUribe.avif
-/RoberUribe.png
-/icons/
+.DS_Store
