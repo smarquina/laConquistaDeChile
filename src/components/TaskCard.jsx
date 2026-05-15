@@ -1,7 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 export function TaskCard({ task, complete }) {
   const [showAnswer, setShowAnswer] = useState(false);
+  const taskKey = useMemo(() => {
+    if (!task) return '';
+    return `${task.type}|${task.q}|${task.a || ''}`;
+  }, [task]);
+
+  useEffect(() => {
+    setShowAnswer(false);
+  }, [taskKey]);
 
   if (complete) {
     return (
